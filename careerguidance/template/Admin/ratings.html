@@ -1,0 +1,38 @@
+{% include 'Admin/publicheader.html' %}
+
+<section id="ratings-section" class="section">
+  <div class="container section-title text-center" data-aos="fade-up">
+    <h2>Ratings and Reviews</h2>
+  </div>
+
+  <div class="container mt-4" data-aos="fade-up" data-aos-delay="100">
+    <div class="table-responsive">
+      <table class="table table-bordered shadow">
+        <thead class="table-light">
+          <tr>
+            <th>Rate ID</th>
+            <th>Student Name</th>
+            <th>Career Guidance Team</th>
+            <th>Rate</th>
+            <th>Review</th>
+            <th>Date & Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in o %}
+          <tr>
+            <td>{{ i.id }}</td>
+            <td>{{ i.student.first_name }}</td>
+            <td>{{ i.career_guidance.team_name }}</td>
+            <td>{{ i.rate }}</td>
+            <td>{{ i.review }}</td>
+            <td>{{ i.date_time }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% include 'footer.html' %}

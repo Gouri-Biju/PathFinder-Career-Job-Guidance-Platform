@@ -1,0 +1,34 @@
+{% include 'Admin/publicheader.html' %}
+
+<section id="job-applications" class="section">
+  <div class="container section-title text-center" data-aos="fade-up">
+    <h2>Job Applications</h2>
+  </div>
+
+  <div class="container mt-4" data-aos="fade-up" data-aos-delay="100">
+    <div class="table-responsive">
+      <table class="table table-bordered shadow">
+        <thead class="table-light">
+          <tr>
+            <th>Application ID</th>
+            <th>Student Name</th>
+            <th>Vacancy Company</th>
+            <th>Date & Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in o %}
+          <tr>
+            <td>{{ i.id }}</td>
+            <td>{{ i.student.first_name }}</td>
+            <td>{{ i.vacancy.company_name }}</td>
+            <td>{{ i.date_time }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% include 'footer.html' %}

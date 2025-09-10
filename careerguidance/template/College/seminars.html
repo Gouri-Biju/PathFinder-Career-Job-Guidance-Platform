@@ -1,0 +1,42 @@
+{% include 'College/publicheader.html' %}
+
+<section id="seminar-section" class="section">
+  <div class="container section-title text-center" data-aos="fade-up">
+    <h2>Seminar Details</h2>
+  </div>
+
+  <div class="container mt-4" data-aos="fade-up" data-aos-delay="100">
+    <div class="table-responsive">
+      <table class="table table-bordered shadow">
+        <thead class="table-light">
+          <tr>
+            <th>Seminar ID</th>
+            <th>Career Guidance</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Venue</th>
+            <th>Event Date & Time</th>
+            <th>Created Date & Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in o %}
+          <tr>
+            <td>{{ i.id }}</td>
+            <td>{{ i.career_guidance.team_name }}</td>
+            <td>{{ i.title }}</td>
+            <td>{{ i.description }}</td>
+            <td>{{ i.venue }}</td>
+            <td>{{ i.event_date_time }}</td>
+            <td>{{ i.date_time }}</td>
+            <td>{{ i.status }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% include 'footer.html' %}

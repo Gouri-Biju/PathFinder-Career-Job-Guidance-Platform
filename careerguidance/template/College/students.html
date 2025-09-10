@@ -1,0 +1,156 @@
+{% include 'College/publicheader.html' %}
+<br><br><br>
+
+<section id="students" class="contact section">
+  <div class="container section-title text-center" data-aos="fade-up">
+    <h2>Students</h2>
+  </div>
+
+  <div class="container d-flex justify-content-center" data-aos="fade-up" data-aos-delay="100">
+    <div class="col-lg-10 col-md-12">
+      <div class="contact-form-wrapper bg-light p-4 rounded shadow">
+        <form method="post" id="student-form" onsubmit="return validateStudentForm()">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">First Name</label>
+              <input type="text" name="first_name" class="form-control" id="first_name" value="{% if z %}{{z.first_name}}{% endif %}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Last Name</label>
+              <input type="text" name="last_name" class="form-control" id="last_name" value="{% if z %}{{z.last_name}}{% endif %}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">House Name</label>
+              <input type="text" name="house_name" class="form-control" id="house_name" value="{% if z %}{{z.house_name}}{% endif %}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Place</label>
+              <input type="text" name="place" class="form-control" id="place" value="{% if z %}{{z.place}}{% endif %}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Pincode</label>
+              <input type="text" name="pincode" class="form-control" id="pincode" value="{% if z %}{{z.pincode}}{% endif %}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Course</label>
+              <select name="course_id" class="form-select" required>
+                {% for j in c %}
+                <option value="{{j.id}}">{{j.course_name}}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Phone</label>
+              <input type="text" name="phone" class="form-control" id="phone" value="{% if z %}{{z.phone}}{% endif %}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input type="email" name="email" class="form-control" id="email" value="{% if z %}{{z.email}}{% endif %}" required>
+            </div>
+            {% if not z %}
+            <div class="col-md-6">
+              <label class="form-label">Username</label>
+              <input type="text" name="uname" class="form-control" id="uname" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Password</label>
+              <input type="password" name="pwd" class="form-control" id="pwd" required>
+            </div>
+            {% endif %}
+            <div class="col-12 text-center mt-3">
+              <input type="submit" name="{% if z %}edit{% else %}submit{% endif %}" value="Register Student"
+                style="background-color: rgb(192, 141, 33); color: black; border: none; padding: 10px 30px; border-radius: 50px; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: 0.3s;">
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Student Table -->
+<section class="contact section">
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="bg-light p-4 rounded shadow">
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>Student ID</th>
+              <th>Login ID</th>
+              <th>First Name</th>
+              <th>Last Name</th>
+              <th>House Name</th>
+              <th>Place</th>
+              <th>Pincode</th>
+              <th>Course ID</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th colspan="2">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in o %}
+            <tr>
+              <td>{{ i.id }}</td>
+              <td>{{ i.login.id }}</td>
+              <td>{{ i.first_name }}</td>
+              <td>{{ i.last_name }}</td>
+              <td>{{ i.house_name }}</td>
+              <td>{{ i.place }}</td>
+              <td>{{ i.pincode }}</td>
+              <td>{{ i.course.id }}</td>
+              <td>{{ i.phone }}</td>
+              <td>{{ i.email }}</td>
+              <td><a href="/editstudent/{{i.id}}" class="btn btn-sm btn-warning">Edit</a></td>
+              <td><a href="/deletestudent/{{i.id}}" class="btn btn-sm btn-danger">Delete</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JavaScript Validation -->
+<script>
+  function validateStudentForm() {
+    const nameRegex = /^[A-Za-z\s]+$/;
+    const pincodeRegex = /^[0-9]{6}$/;
+    const phoneRegex = /^[0-9]{10}$/;
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?#&])[A-Za-z\d@$!%*?#&]{8,}$/;
+
+    const first_name = document.getElementById("first_name").value.trim();
+    const last_name = document.getElementById("last_name").value.trim();
+    const house_name = document.getElementById("house_name").value.trim();
+    const place = document.getElementById("place").value.trim();
+    const pincode = document.getElementById("pincode").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const pwd = document.getElementById("pwd") ? document.getElementById("pwd").value.trim() : "";
+
+    if (!nameRegex.test(first_name) || !nameRegex.test(last_name) || !nameRegex.test(house_name) || !nameRegex.test(place)) {
+      alert("Names, House name, and Place should contain only letters.");
+      return false;
+    }
+
+    if (!pincodeRegex.test(pincode)) {
+      alert("Pincode must be a 6-digit number.");
+      return false;
+    }
+
+    if (!phoneRegex.test(phone)) {
+      alert("Phone number must be a 10-digit number.");
+      return false;
+    }
+
+    if (pwd && !passwordRegex.test(pwd)) {
+      alert("Password must be at least 8 characters, include uppercase, lowercase, number, and special character.");
+      return false;
+    }
+
+    return true;
+  }
+</script>
+
+{% include 'footer.html' %}

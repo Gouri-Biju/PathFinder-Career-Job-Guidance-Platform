@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Guidance Team Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 60%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: #f9f9f9;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        td, th {
+            padding: 12px;
+            border: 1px solid #ccc;
+        }
+
+        input, textarea {
+            width: 95%;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #aaa;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: block;
+            margin: 10px auto;
+        }
+
+        button:hover {
+            background-color: #1f618d;
+        }
+
+        .error {
+            color: red;
+            font-size: 0.9em;
+            text-align: center;
+        }
+    </style>
+    <script>
+        function validateForm() {
+            let fields = ["team_name", "office_place", "land_mark", "pincode", "phone", "email", "uname", "pwd"];
+            for (let id of fields) {
+                let field = document.forms["teamForm"][id];
+                if (field.value.trim() === "") {
+                    alert(id.replace("_", " ").toUpperCase() + " is required!");
+                    field.focus();
+                    return false;
+                }
+            }
+
+            let pin = document.forms["teamForm"]["pincode"].value;
+            if (!/^\d{6}$/.test(pin)) {
+                alert("Pincode must be a 6-digit number.");
+                return false;
+            }
+
+            let phone = document.forms["teamForm"]["phone"].value;
+            if (!/^\d{10}$/.test(phone)) {
+                alert("Phone must be a 10-digit number.");
+                return false;
+            }
+
+            let email = document.forms["teamForm"]["email"].value;
+            let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert("Invalid email format.");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</head>
+<body>
+
+<h1>Guidance Team Registration Form</h1>
+
+<form name="teamForm" method="post" onsubmit="return validateForm()">
+    <table>
+        <tr>
+            <td><label for="team_name">Team Name</label></td>
+            <td><input type="text" name="team_name" id="team_name"></td>
+        </tr>
+        <tr>
+            <td><label for="office_place">Office Place</label></td>
+            <td><input type="text" name="office_place" id="office_place"></td>
+        </tr>
+        <tr>
+            <td><label for="land_mark">Landmark</label></td>
+            <td><input type="text" name="land_mark" id="land_mark"></td>
+        </tr>
+        <tr>
+            <td><label for="pincode">Pincode</label></td>
+            <td><input type="text" name="pincode" id="pincode"></td>
+        </tr>
+        <tr>
+            <td><label for="phone">Phone</label></td>
+            <td><input type="text" name="phone" id="phone"></td>
+        </tr>
+        <tr>
+            <td><label for="email">Email</label></td>
+            <td><input type="email" name="email" id="email"></td>
+        </tr>
+        <tr>
+            <td><label for="uname">Username</label></td>
+            <td><input type="text" name="uname" id="uname"></td>
+        </tr>
+        <tr>
+            <td><label for="pwd">Password</label></td>
+            <td><input type="password" name="pwd" id="pwd"></td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align: center;"><button type="submit" name="submit">Submit</button></td>
+        </tr>
+    </table>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+{% include 'Admin/publicheader.html' %}
+
+<section class="section">
+  <div class="container section-title text-center" data-aos="fade-up">
+    <h2>{% if z %}Edit College{% else %}Add New College{% endif %}</h2>
+  </div>
+
+  <div class="container mt-4" data-aos="fade-up" data-aos-delay="100">
+    <form method="post" onsubmit="return validateForm();">
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <label for="name" class="form-label">Institute Name</label>
+          <input type="text" name="name" id="name" class="form-control" value="{% if z %}{{ z.name }}{% endif %}">
+        </div>
+
+        <div class="col-md-6">
+          <label for="type" class="form-label">Type</label>
+          <input type="text" name="type" id="type" class="form-control" value="{% if z %}{{ z.type }}{% endif %}">
+        </div>
+
+        <div class="col-md-6">
+          <label for="place" class="form-label">Place</label>
+          <input type="text" name="place" id="place" class="form-control" value="{% if z %}{{ z.place }}{% endif %}">
+        </div>
+
+        <div class="col-md-6">
+          <label for="pincode" class="form-label">Pincode</label>
+          <input type="text" name="pincode" id="pincode" class="form-control" value="{% if z %}{{ z.pincode }}{% endif %}">
+        </div>
+
+        <div class="col-md-6">
+          <label for="phone" class="form-label">Phone</label>
+          <input type="text" name="phone" id="phone" class="form-control" value="{% if z %}{{ z.phone }}{% endif %}">
+        </div>
+
+        <div class="col-md-6">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" name="email" id="email" class="form-control" value="{% if z %}{{ z.email }}{% endif %}">
+        </div>
+
+        {% if not z %}
+        <div class="col-md-6">
+          <label for="uname" class="form-label">Username</label>
+          <input type="text" name="uname" id="uname" class="form-control">
+        </div>
+
+        <div class="col-md-6">
+          <label for="pwd" class="form-label">Password</label>
+          <input type="password" name="pwd" id="pwd" class="form-control">
+        </div>
+        {% endif %}
+
+        <div class="col-12 text-center">
+          <input type="submit" class="btn btn-primary" value="{% if z %}Edit Institute{% else %}Register Institute{% endif %}" name="{% if z %}edit{% else %}submit{% endif %}">
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Institute Table -->
+<section class="section">
+  <div class="container mt-5" data-aos="fade-up" data-aos-delay="200">
+    <div class="table-responsive">
+      <table class="table table-bordered shadow">
+        <thead class="table-light">
+          <tr>
+            <th>Institute ID</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Place</th>
+            <th>Pincode</th>
+            <th>Phone</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in o %}
+          <tr>
+            <td>{{ i.id }}</td>
+            <td>{{ i.name }}</td>
+            <td>{{ i.type }}</td>
+            <td>{{ i.place }}</td>
+            <td>{{ i.pincode }}</td>
+            <td>{{ i.phone }}</td>
+            <td>
+              <a href="cedit/{{i.id}}" class="btn btn-sm btn-warning">Edit</a>
+              <a href="cdelete/{{i.id}}" class="btn btn-sm btn-danger ms-2">Delete</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+function validateForm() {
+  const name = document.getElementById("name").value.trim();
+  const type = document.getElementById("type").value.trim();
+  const place = document.getElementById("place").value.trim();
+  const pincode = document.getElementById("pincode").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const uname = document.getElementById("uname") ? document.getElementById("uname").value.trim() : null;
+  const pwd = document.getElementById("pwd") ? document.getElementById("pwd").value : null;
+
+  const onlyLetters = /^[A-Za-z\s]+$/;
+  const pincodePattern = /^[0-9]{6}$/;
+  const phonePattern = /^[0-9]{10}$/;
+  const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+
+  // Check required fields
+  if (!name || !type || !place || !pincode || !phone || !email || (uname !== null && !uname) || (pwd !== null && !pwd)) {
+    alert("All fields are required.");
+    return false;
+  }
+
+  // Text validation
+  if (!onlyLetters.test(name)) {
+    alert("Institute Name must contain only letters and spaces.");
+    return false;
+  }
+  if (!onlyLetters.test(type)) {
+    alert("Type must contain only letters and spaces.");
+    return false;
+  }
+  if (!onlyLetters.test(place)) {
+    alert("Place must contain only letters and spaces.");
+    return false;
+  }
+
+  // Pincode validation
+  if (!pincodePattern.test(pincode)) {
+    alert("Pincode must be exactly 6 digits.");
+    return false;
+  }
+
+  // Phone validation
+  if (!phonePattern.test(phone)) {
+    alert("Phone number must be exactly 10 digits.");
+    return false;
+  }
+
+  // Password validation
+  if (pwd !== null && !passwordPattern.test(pwd)) {
+    alert("Password must include at least one uppercase letter, one lowercase letter, one number, one special character, and be at least 8 characters long.");
+    return false;
+  }
+
+  return true;
+}
+</script>
+
+{% include 'footer.html' %}

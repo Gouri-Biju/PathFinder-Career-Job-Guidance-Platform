@@ -1,0 +1,111 @@
+{% include 'Guide/publicheader.html' %}
+<br><br><br>
+
+<!-- Job Openings Section -->
+<section id="job-openings" class="contact section">
+  <div class="container section-title text-center" data-aos="fade-up">
+    <h2>{% if z %}Edit Job Openings{% else %}Add New Job Openings{% endif %}</h2>
+  </div>
+
+  <div class="container d-flex justify-content-center" data-aos="fade-up" data-aos-delay="100">
+    <div class="col-lg-8 col-md-10">
+      <div class="contact-form-wrapper bg-light p-4 rounded shadow">
+        <form method="post" id="job-form" onsubmit="return validateForm()">
+          <div class="mb-3">
+            <label class="form-label">Company Name</label>
+            <input type="text" name="company_name" class="form-control" value="{% if z %}{{ z.company_name }}{% endif %}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Post</label>
+            <input type="text" name="post" class="form-control" value="{% if z %}{{ z.post }}{% endif %}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Vacancy Count</label>
+            <input type="number" name="vacancy_count" class="form-control" value="{% if z %}{{ z.vacancy_count }}{% endif %}" required>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Status</label>
+            <input type="text" name="status" class="form-control" value="{% if z %}{{ z.status }}{% endif %}" required>
+          </div>
+          <div class="text-center">
+            <input type="submit" name="{% if z %}edit{% else %}submit{% endif %}" value="Submit"
+              style="background-color: rgb(192, 141, 33); color: black; border: none; padding: 10px 30px; border-radius: 50px; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: 0.3s;">
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Job Openings Table -->
+<section class="contact section">
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="bg-light p-4 rounded shadow">
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>Company Name</th>
+              <th>Post</th>
+              <th>Vacancy Count</th>
+              <th>Date & Time</th>
+              <th>Status</th>
+              <th colspan="2">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in o %}
+            <tr>
+              <td>{{ i.company_name }}</td>
+              <td>{{ i.post }}</td>
+              <td>{{ i.vacancy_count }}</td>
+              <td>{{ i.date_time }}</td>
+              <td>{{ i.status }}</td>
+              <td><a href="/editgjobopenings/{{i.id}}" class="btn btn-sm btn-warning">Edit</a></td>
+              <td><a href="/deletegjobopenings/{{i.id}}" class="btn btn-sm btn-danger">Delete</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JavaScript Validation -->
+<script>
+  function validateForm() {
+    const nameRegex = /^[A-Za-z\s]+$/;
+    const statusRegex = /^[A-Za-z\s]+$/;
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?#&])[A-Za-z\d@$!%*?#&]{8,}$/;
+
+    const companyName = document.forms["job-form"]["company_name"].value.trim();
+    const post = document.forms["job-form"]["post"].value.trim();
+    const vacancyCount = document.forms["job-form"]["vacancy_count"].value.trim();
+    const status = document.forms["job-form"]["status"].value.trim();
+
+    if (!nameRegex.test(companyName)) {
+      alert("Company name should only contain letters and spaces.");
+      return false;
+    }
+
+    if (!nameRegex.test(post)) {
+      alert("Post should only contain letters and spaces.");
+      return false;
+    }
+
+    if (vacancyCount === "" || isNaN(vacancyCount) || vacancyCount <= 0) {
+      alert("Vacancy count must be a positive number.");
+      return false;
+    }
+
+    if (!statusRegex.test(status)) {
+      alert("Status should only contain letters and spaces.");
+      return false;
+    }
+
+    return true;
+  }
+</script>
+
+{% include 'footer.html' %}

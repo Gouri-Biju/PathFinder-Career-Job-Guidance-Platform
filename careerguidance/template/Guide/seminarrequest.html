@@ -1,0 +1,47 @@
+{% include 'Guide/publicheader.html' %}
+<br><br><br>
+
+<!-- Seminar Requests Section -->
+<section id="seminar-requests" class="contact section">
+  <div class="container section-title text-center" data-aos="fade-up">
+    <h2>Seminar Requests</h2>
+  </div>
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="bg-light p-4 rounded shadow">
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>Seminar Title</th>
+              <th>Student Name</th>
+              <th>Status</th>
+              <th>Date & Time</th>
+              <th colspan="2">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in o %}
+            <tr>
+              <td>{{ i.seminar.title }}</td>
+              <td>{{ i.student.first_name }}</td>
+              <td>{{ i.status }}</td>
+              <td>{{ i.date_time }}</td>
+              {% if i.status == 'requested' %}
+                <td><a href="gsemaccept/{{i.student.id}}/{{i.seminar.id}}" class="btn btn-sm btn-success">Accept</a></td>
+                <td><a href="gsemreject/{{i.student.id}}/{{i.seminar.id}}" class="btn btn-sm btn-danger">Reject</a></td>
+              {% elif i.status == 'accepted' %}
+                <td colspan="2"><a href="gsemreject/{{i.student.id}}/{{i.seminar.id}}" class="btn btn-sm btn-danger">Reject</a></td>
+              {% else %}
+                <td colspan="2"><a href="gsemaccept/{{i.student.id}}/{{i.seminar.id}}" class="btn btn-sm btn-success">Accept</a></td>
+              {% endif %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include 'footer.html' %}
